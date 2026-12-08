@@ -66,6 +66,7 @@ blockinfile() {
   local start_marker="${comment_marker} BEGIN DOTFILES MANAGED BLOCK"
   local end_marker="${comment_marker} END DOTFILES MANAGED BLOCK"
   local tmp_file
+  local block_file
 
   target_file="$(resolve_symlink_target "$target_file")" || return 1
 
@@ -88,12 +89,45 @@ blockinfile() {
   # 3. Touch the file to guarantee it exists before reading/grepping
   touch "${target_file}"
 
-  # An existing managed block is left untouched.
+  tmp_file=$(mktemp)
+
+  # Replace an existing managed block while preserving everything outside it.
   if grep -qF "${start_marker}" "${target_file}" 2>/dev/null; then
+    block_file=$(mktemp)
+    {
+      printf '%s\n' "${start_marker}"
+      printf '%s\n' "${block_content}"
+      printf '%s\n' "${end_marker}"
+    } > "${block_file}"
+
+    awk \
+      -v start_marker="${start_marker}" \
+      -v end_marker="${end_marker}" \
+      -v block_file="${block_file}" '
+      $0 == start_marker {
+        while ((getline block_line < block_file) > 0) {
+          print block_line
+        }
+        close(block_file)
+        in_managed_block = 1
+        next
+      }
+      in_managed_block && $0 == end_marker {
+        in_managed_block = 0
+        next
+      }
+      !in_managed_block { print }
+    ' "${target_file}" > "${tmp_file}"
+    local block_status=$?
+    rm -f "${block_file}"
+    if [[ ${block_status} -eq 0 ]]; then
+      mv "${tmp_file}" "${target_file}"
+    else
+      rm -f "${tmp_file}"
+      return "${block_status}"
+    fi
     return 0
   fi
-
-  tmp_file=$(mktemp)
 
   # Stage the new block in the requested position.
   if [[ "${placement}" == "prepend" ]]; then

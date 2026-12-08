@@ -10,3 +10,5 @@ network_access = true
 
 [desktop]
 computerUseAlwaysHidePictureInPicture = true
+followUpQueueMode = "steer"
+conversationDetailMode = "STEPS_PROSE"
