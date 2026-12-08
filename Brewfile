@@ -20,6 +20,8 @@ brew "zlib"
 brew "tcl-tk"
 brew "gdbm"
 brew "anomalyco/tap/opencode-v2"
+brew "kubectl-radar"
+brew "skopeo"
 
 # brew "docker-credential-helper-ecr"
 cask "ghostty"

@@ -162,7 +162,7 @@ setup_macos() {
       # Use predefined visualcode USER settings.json
       cp -rf "$HOME/.dotfiles/vscode/settings.json" "$HOME/Library/Application Support/Code/User/settings.json"
       # Set default browser to arc
-      open -a "Arc" --args --make-default-browser
+      open -a "zen" --args --make-default-browser
       ;;
     *);;
   esac
