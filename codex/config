@@ -9,6 +9,6 @@ sandbox_mode = "danger-full-access"
 network_access = true
 
 [desktop]
-computerUseAlwaysHidePictureInPicture = true
+#computerUseAlwaysHidePictureInPicture = true
 followUpQueueMode = "steer"
 conversationDetailMode = "STEPS_PROSE"
