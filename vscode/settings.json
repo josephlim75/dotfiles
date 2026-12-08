@@ -8,7 +8,8 @@
         "terminal.background":"#1a212f",
         "terminal.foreground":"#b6c6d6",
         "terminalCursor.background":"#D8DEE9",
-        "terminalCursor.foreground":"#D8DEE9"
+        "terminalCursor.foreground":"#D8DEE9",
+        "editor.selectionBackground": "#ff6200b7"
     },
     "window.zoomLevel": 1,
     "security.workspace.trust.enabled": false,
